@@ -1,1 +1,107 @@
-# Installation
+## Table of Contents
+
+- **[Requirements](#requirements)**
+    - [Dependencies](#dependencies)
+    - [Terminal Emulator](#terminal-emulator)
+- **[Installation](#installation)**
+    - [Pip install](#pip-install)
+    - [Manual/Git install](#manualgit-install)
+    - [OS/Distro Packages](#osdistro-packages)
+        - [Arch Linux](#arch-linux)
+- **[Backends](#backends)**
+
+
+## Requirements
+
+### Dependencies
+
+- `linux` or `bsd` or `macOS (iTerm2)` or `windows (no terminal support)`
+- `python 3.5+`
+- `imagemagick`
+    - Colorscheme generation.
+- `pidof` (`procps`)
+    - Detection of running programs.
+- `xfce`, `gnome`, `cinnamon`, `mate`
+    - Desktop wallpaper setting.
+- `feh`, `nitrogen`, `bgs`, `hsetroot`, `habak`, `display`
+    - Universal wallpaper setting.
+
+
+### Terminal Emulator
+
+To use `wal` your terminal emulator must support a special type of escape sequence. The command below can be used as a test to see if `wal` will work with your setup.
+
+Run the command below, does the background color of your terminal become red?
+
+```sh
+printf "%b" "\033]11;#ff0000\007"
+```
+**Note:** Before test, cleaning your currently memory Xresources with `xrdb -remove *` Because **.Xresources** file overide `printf "%b" "\033]11;#ff0000\007"` command
+
+If your terminal's background color is now red, your terminal should work with `wal`.
+
+
+**Terminals that DON'T work with `wal`.**
+
+- Konsole. [#24](https://github.com/dylanaraps/pywal/issues/24)
+- Hyper. https://github.com/zeit/hyper/issues/2038
+- Terminal.app.
+- Terminology. [#50](https://github.com/dylanaraps/pywal/issues/50)
+- st.
+
+
+## Installation
+
+### Pip install
+
+**System-wide install (*`sudo`*)**
+
+```sh
+pip3 install pycolor
+```
+
+**User install (*No `sudo`*)**
+
+```sh
+pip3 install --user pycolor
+
+# Add local 'pip' to PATH:
+# (In your .bashrc, .zshrc etc)
+export PATH="${PATH}:${HOME}/.local/bin/"
+```
+
+
+### Manual/Git install
+
+```sh
+git clone https://github.com/trkhanh/pycolor
+cd pycolor
+pip3 install --user .
+
+# Add local 'pip' to PATH:
+# (In your .bashrc, .zshrc etc)
+export PATH="${PATH}:${HOME}/.local/bin/"
+```
+
+
+### OS/Distro Packages
+
+#### Arch Linux
+
+Not available`.
+
+#### Nixpkgs/NixOS
+
+Not available`.
+
+#### Source Mage GNU/Linux
+
+Not available`.
+
+## Backends
+
+If you want to enable alternative backends, install the supported backend via pip. To install `colorz` for example:
+
+```
+pip3 install --user colorz
+```
